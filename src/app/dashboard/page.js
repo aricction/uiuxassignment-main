@@ -5,7 +5,7 @@ import Card from "../components/card";
 import { BsThreeDots } from "react-icons/bs";
 import { FaPlus } from "react-icons/fa6";
 import TodoForm from "../components/form";
-
+import {fuzzy, search, Searcher} from 'fast-fuzzy';
 // Import all required icons
 import { MdNotes } from "react-icons/md";
 import { IoEyeOutline } from "react-icons/io5";
@@ -170,7 +170,8 @@ export default function Dashboard() {
   ? data.map((column) => ({
       ...column,
       tasks: column.tasks.filter((task) => {
-        const titleMatch = task.title?.toLowerCase().includes(searchQuery.toLowerCase());
+
+        const titleMatch = searchQuery?search(searchQuery, [task.title]).length > 0: false;//task.title?.toLowerCase().includes(searchQuery.toLowerCase());
 
         const assigneeMatch = Array.isArray(task.assignee)
           ? task.assignee.some((name) => typeof name === "string" && name.toLowerCase().includes(searchQuery.toLowerCase()))

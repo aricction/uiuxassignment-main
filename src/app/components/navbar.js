@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import useSortStore from "../store/store"; // Zustand store
 import { FaMoon, FaSun } from "react-icons/fa";
 import Link from "next/link";
+import {fuzzysort} from 'fast-fuzzy';
 
 const useDebounce = (value, delay) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -62,6 +63,8 @@ const Navbar = ({ setTasks, darkMode, toggleDarkMode, searchQuery, setSearchQuer
   const handleSearch = (e) => {
     setSearchInput(e.target.value);
   };
+
+
 
   return (
     <div>
